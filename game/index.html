@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABYSSAL LINE — Fish the Midnight Trench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="help">
+    <button id="help-log">📋 LOG (L)</button>
+    <span>Click water to cast · Space to hook · Hold to reel · 1/2/3 zones · ↑↓ depth</span>
+    <span id="help-quota">Night quota: catch, sell at dawn, buy gear.</span>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+<script>
+  // The LOG button lives outside the module so it works even while the
+  // module is still loading: it re-dispatches the L key the game listens for.
+  document.getElementById('help-log').addEventListener('click', function () {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'l' }));
+  });
+</script>
+</body>
+</html>
